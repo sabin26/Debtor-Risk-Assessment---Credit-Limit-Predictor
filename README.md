@@ -156,7 +156,7 @@ brew install python@3.12
 ### 1. Clone / navigate to the project directory
 
 ```bash
-cd "/Users/sabin26/Documents/MSc. Data Science/Big Data/Debtor Risk Assessment & Credit Limit Predictor"
+cd "Debtor Risk Assessment & Credit Limit Predictor"
 ```
 
 ### 2. Create and activate a virtual environment
@@ -187,7 +187,7 @@ Ensure `UCI_Credit_Card.csv` is in the project root directory. The notebook read
 Launches a reactive, cell-by-cell notebook in your browser:
 
 ```bash
-cd "/Users/sabin26/Documents/MSc. Data Science/Big Data/Debtor Risk Assessment & Credit Limit Predictor"
+cd "Debtor Risk Assessment & Credit Limit Predictor"
 source .venv/bin/activate
 marimo edit debtor_risk_assessment_and_credit_limit_predictor.py
 ```
@@ -237,64 +237,6 @@ jupyter notebook "__marimo__/debtor_risk_assessment_and_credit_limit_predictor.i
     ├── debtor_risk_assessment_and_credit_limit_predictor.ipynb
     └── session/
 ```
-
----
-
-## Results
-
-### Clustering — Elbow Method
-
-K-Means is evaluated for K=2 to K=6 using:
-
-- **WSSSE** (Within Set Sum of Squared Errors) — lower is better
-- **Silhouette Score** — closer to 1.0 is better
-
-**K=3** is selected as the optimal number of clusters, producing three risk segments:
-
-- **Cluster 0:** Low-risk clients (low utilisation, on-time payments)
-- **Cluster 1:** Medium-risk clients
-- **Cluster 2:** High-risk clients (high utilisation, payment delays)
-
-### Classification — Model Comparison
-
-| Metric   | Logistic Regression | Random Forest |
-| -------- | ------------------: | ------------: |
-| AUC-ROC  |               ~0.77 |         ~0.78 |
-| Accuracy |               ~0.76 |         ~0.82 |
-| F1-Score |               ~0.75 |         ~0.81 |
-
-> Actual values will vary slightly due to the random train/test split. Random Forest with cross-validation consistently outperforms Logistic Regression.
-
-### Top 5 Features (Random Forest)
-
-The most predictive features are typically:
-
-1. `Utilization_Rate` — total bills relative to credit limit
-2. `PAY_0` — most recent repayment status
-3. `Credit_Limit` — approved credit ceiling
-4. `PAY_2` / `PAY_3` — repayment history (prior months)
-5. `BILL_AMT1` — most recent bill statement amount
-
----
-
-## Tableau Export
-
-After running the full pipeline, an enriched CSV is written to `Tableau_Export_Data/`. It contains:
-
-| Column                  | Description                                 |
-| ----------------------- | ------------------------------------------- |
-| `ID`                    | Client identifier                           |
-| `Credit_Limit`          | Approved credit limit                       |
-| `Utilization_Rate`      | Derived feature: total bills / credit limit |
-| `Risk_Cluster`          | K-Means cluster label (0, 1, or 2)          |
-| `Default_Status`        | Actual default (ground truth)               |
-| `Predicted_Default`     | Random Forest prediction                    |
-| `BILL_AMT1`–`BILL_AMT6` | Monthly billing amounts                     |
-| `AGE`                   | Client age                                  |
-| `SEX`                   | Client sex                                  |
-| `EDUCATION`             | Education level                             |
-
-Load this file directly into Tableau Desktop or Tableau Public to build interactive dashboards (risk distribution, prediction accuracy, cluster profiles, etc.).
 
 ---
 
