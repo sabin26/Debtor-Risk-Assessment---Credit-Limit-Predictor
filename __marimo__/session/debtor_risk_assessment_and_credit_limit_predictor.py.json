@@ -1,0 +1,565 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.20.4",
+    "script_metadata_hash": "939bfe5721a305889a5b2225a0817b7d"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "a01d1caad0bb9a598c29013c11e92f1c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Environment Setup</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "2ba3904b4e604c28b41e3b8646b0ce9b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "WARNING: Using incubator modules: jdk.incubator.vector\nUsing Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties\n26/03/08 11:30:50 WARN Utils: Your hostname, Sabins-MacBook-Pro.local, resolves to a loopback address: 127.0.0.1; using 192.168.0.102 instead (on interface en0)\n26/03/08 11:30:50 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address\nUsing Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties\nSetting default log level to \"WARN\".\nTo adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n26/03/08 11:30:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Spark Session Created Successfully!\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "f112dfe86f6181698e4137d4fc39a042",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Load the Dataset</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "a56085f928bab3b83b5cd967b339b876",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+---+---------+---+---------+--------+---+-----+-----+-----+-----+-----+-----+---------+---------+---------+---------+---------+---------+--------+--------+--------+--------+--------+--------+--------------------------+\n| ID|LIMIT_BAL|SEX|EDUCATION|MARRIAGE|AGE|PAY_0|PAY_2|PAY_3|PAY_4|PAY_5|PAY_6|BILL_AMT1|BILL_AMT2|BILL_AMT3|BILL_AMT4|BILL_AMT5|BILL_AMT6|PAY_AMT1|PAY_AMT2|PAY_AMT3|PAY_AMT4|PAY_AMT5|PAY_AMT6|default.payment.next.month|\n+---+---------+---+---------+--------+---+-----+-----+-----+-----+-----+-----+---------+---------+---------+---------+---------+---------+--------+--------+--------+--------+--------+--------+--------------------------+\n|  1|  20000.0|  2|        2|       1| 24|    2|    2|   -1|   -1|   -2|   -2|   3913.0|   3102.0|    689.0|      0.0|      0.0|      0.0|     0.0|   689.0|     0.0|     0.0|     0.0|     0.0|                         1|\n|  2| 120000.0|  2|        2|       2| 26|   -1|    2|    0|    0|    0|    2|   2682.0|   1725.0|   2682.0|   3272.0|   3455.0|   3261.0|     0.0|  1000.0|  1000.0|  1000.0|     0.0|  2000.0|                         1|\n|  3|  90000.0|  2|        2|       2| 34|    0|    0|    0|    0|    0|    0|  29239.0|  14027.0|  13559.0|  14331.0|  14948.0|  15549.0|  1518.0|  1500.0|  1000.0|  1000.0|  1000.0|  5000.0|                         0|\n|  4|  50000.0|  2|        2|       1| 37|    0|    0|    0|    0|    0|    0|  46990.0|  48233.0|  49291.0|  28314.0|  28959.0|  29547.0|  2000.0|  2019.0|  1200.0|  1100.0|  1069.0|  1000.0|                         0|\n|  5|  50000.0|  1|        2|       1| 57|   -1|    0|   -1|    0|    0|    0|   8617.0|   5670.0|  35835.0|  20940.0|  19146.0|  19131.0|  2000.0| 36681.0| 10000.0|  9000.0|   689.0|   679.0|                         0|\n+---+---------+---+---------+--------+---+-----+-----+-----+-----+-----+-----+---------+---------+---------+---------+---------+---------+--------+--------+--------+--------+--------+--------+--------------------------+\nonly showing top 5 rows\nroot\n |-- ID: integer (nullable = true)\n |-- LIMIT_BAL: double (nullable = true)\n |-- SEX: integer (nullable = true)\n |-- EDUCATION: integer (nullable = true)\n |-- MARRIAGE: integer (nullable = true)\n |-- AGE: integer (nullable = true)\n |-- PAY_0: integer (nullable = true)\n |-- PAY_2: integer (nullable = true)\n |-- PAY_3: integer (nullable = true)\n |-- PAY_4: integer (nullable = true)\n |-- PAY_5: integer (nullable = true)\n |-- PAY_6: integer (nullable = true)\n |-- BILL_AMT1: double (nullable = true)\n |-- BILL_AMT2: double (nullable = true)\n |-- BILL_AMT3: double (nullable = true)\n |-- BILL_AMT4: double (nullable = true)\n |-- BILL_AMT5: double (nullable = true)\n |-- BILL_AMT6: double (nullable = true)\n |-- PAY_AMT1: double (nullable = true)\n |-- PAY_AMT2: double (nullable = true)\n |-- PAY_AMT3: double (nullable = true)\n |-- PAY_AMT4: double (nullable = true)\n |-- PAY_AMT5: double (nullable = true)\n |-- PAY_AMT6: double (nullable = true)\n |-- default.payment.next.month: integer (nullable = true)\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "PKri",
+      "code_hash": "20239954b75f15be30b4aa1f8d8699bf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Spark SQL View</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "9e3c7aa9260bf6a79309dd42995ead15",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Spark SQL Execution Results:\n+---------+-------------+\n|EDUCATION|Total_Clients|\n+---------+-------------+\n|        2|        14030|\n|        1|        10585|\n|        3|         4917|\n|        5|          280|\n|        4|          123|\n|        6|           51|\n|        0|           14|\n+---------+-------------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "b026000e5dee257e4898f5ff8eaa9174",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">EDA (Exploratory Data Analysis)</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "0625789b4d7e7fa3531dfb4741eaeb94",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Basic Statistical Summary of Billing Amounts:\n+-------+-----------------+-----------------+-----------------+\n|summary|        BILL_AMT1|        BILL_AMT2|        BILL_AMT3|\n+-------+-----------------+-----------------+-----------------+\n|  count|            30000|            30000|            30000|\n|   mean|       51223.3309|49179.07516666667|       47013.1548|\n| stddev|73635.86057552966|71173.76878252832|69349.38742703677|\n|    min|        -165580.0|         -69777.0|        -157264.0|\n|    max|         964511.0|         983931.0|        1664089.0|\n+-------+-----------------+-----------------+-----------------+\n\nDefault Rate Breakdown:\n+--------------------------+-----+-----------------+\n|default.payment.next.month|count|       Percentage|\n+--------------------------+-----+-----------------+\n|                         1| 6636|            22.12|\n|                         0|23364|77.88000000000001|\n+--------------------------+-----+-----------------+\n\nAverage Credit Limit by Education Level:\n+---------+------------------+\n|EDUCATION|     Average_Limit|\n+---------+------------------+\n|        1|212956.06991025034|\n|        6|148235.29411764705|\n|        3|126550.27049013626|\n|        5| 168164.2857142857|\n|        4|220894.30894308942|\n|        2| 147062.4376336422|\n|        0|217142.85714285713|\n+---------+------------------+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "9c33f85ab833886a630ef95f97a20d03",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Data Cleaning</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "9a25ac09ce15e105187ae9b206d79ba7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Data Cleaned and Anomalies Fixed!\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "26/03/08 11:30:55 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+---+---------+--------+--------------+\n| ID|EDUCATION|MARRIAGE|Default_Status|\n+---+---------+--------+--------------+\n|  1|        2|       1|             1|\n|  2|        2|       2|             1|\n|  3|        2|       2|             0|\n|  4|        2|       1|             0|\n|  5|        2|       1|             0|\n+---+---------+--------+--------------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "be3d9396e20360d65040b126061b9a60",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Feature Engineering</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "230b0f16e2339a5a52370ea1ede988d6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "+---+------------+-------------------+\n| ID|Credit_Limit|   Utilization_Rate|\n+---+------------+-------------------+\n|  1|     20000.0|             0.3852|\n|  2|    120000.0|0.14230833333333334|\n|  3|     90000.0| 1.1294777777777778|\n|  4|     50000.0|            4.62668|\n|  5|     50000.0|            2.18678|\n+---+------------+-------------------+\nonly showing top 5 rows\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "ef8b2c0978e128017c671bce501ea280",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Data Analysis (Clustering) - The Elbow Method</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "b00c15494f3b4f3894704dd4da4e3ed8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Calculating Costs for Elbow Method...\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "26/03/08 11:30:57 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "K = 2 | WSSSE (Elbow metric) = 125614.90 | Silhouette Score = 0.5363\nK = 3 | WSSSE (Elbow metric) = 92559.46 | Silhouette Score = 0.5694\nK = 4 | WSSSE (Elbow metric) = 85315.77 | Silhouette Score = 0.5208\nK = 5 | WSSSE (Elbow metric) = 75797.54 | Silhouette Score = 0.4299\nK = 6 | WSSSE (Elbow metric) = 65731.75 | Silhouette Score = 0.3894\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "816787c4fdd51777e61603d7b695cab4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Final K-Means Model</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "faacca1c7c44fc22e423b151859aaced",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Cluster Centers:\n[-0.71438873 -1.00986732 -1.08431005 -1.14686943 -1.17549187 -1.14785602\n  0.12620056]\n[1.4712564  1.58184589 1.62782594 1.56940159 1.43915889 1.26443937\n 1.78999773]\n[ 1.13760688e-01  9.38524916e-02  8.05933791e-02  3.97357897e-02\n -8.34533074e-04 -1.63440342e-02  1.46839630e+00]\n+------------+-----+\n|Risk_Cluster|count|\n+------------+-----+\n|           1| 3191|\n|           2|16919|\n|           0| 9890|\n+------------+-----+\n\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "2b7c94aa57c1b358fde7cb8b931e95bb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Classification - Handling Class Imbalance</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "6e3b959881359facb13dc4f0c4039fe8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Balancing Ratio (0s / 1s): 3.52\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "8641206e498ed85ad94395f2a00d3b30",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Classification - Train/Test Split &amp; Feature Assembly</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "2a63dc87e222c0a71ea0f15394ee00d9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Pipeline Transformation Complete. Data ready for robust ML.\nTraining Records: 24032\nTesting Records: 5968\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "839e9ad5f6939205d5d85daf306e59a0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Logistic Regression</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "43400453ead62524d66f3b2e55733036",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "--- LOGISTIC REGRESSION RESULTS ---\nAUC-ROC: 0.7444\nAccuracy: 0.7517\nF1 Score: 0.7614\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "f155293d7c35a3b46541d80f10d5f3de",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Random Forest</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "7bab2e50792aa3c2698a017f942a767a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Training Random Forest with Cross-Validation (This may take a minute...)\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "26/03/08 11:31:11 WARN DAGScheduler: Broadcasting large task binary with size 1181.2 KiB\n26/03/08 11:31:11 WARN DAGScheduler: Broadcasting large task binary with size 1630.8 KiB\n26/03/08 11:31:12 WARN DAGScheduler: Broadcasting large task binary with size 1237.2 KiB\n26/03/08 11:31:13 WARN DAGScheduler: Broadcasting large task binary with size 1096.7 KiB\n26/03/08 11:31:13 WARN DAGScheduler: Broadcasting large task binary with size 1679.8 KiB\n26/03/08 11:31:13 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB\n26/03/08 11:31:14 WARN DAGScheduler: Broadcasting large task binary with size 3.6 MiB\n26/03/08 11:31:15 WARN DAGScheduler: Broadcasting large task binary with size 2.6 MiB\n26/03/08 11:31:18 WARN DAGScheduler: Broadcasting large task binary with size 1205.5 KiB\n26/03/08 11:31:18 WARN DAGScheduler: Broadcasting large task binary with size 1680.6 KiB\n26/03/08 11:31:19 WARN DAGScheduler: Broadcasting large task binary with size 1276.3 KiB\n26/03/08 11:31:20 WARN DAGScheduler: Broadcasting large task binary with size 1106.4 KiB\n26/03/08 11:31:20 WARN DAGScheduler: Broadcasting large task binary with size 1697.7 KiB\n26/03/08 11:31:20 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB\n26/03/08 11:31:21 WARN DAGScheduler: Broadcasting large task binary with size 3.6 MiB\n26/03/08 11:31:22 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB\n26/03/08 11:31:25 WARN DAGScheduler: Broadcasting large task binary with size 1227.9 KiB\n26/03/08 11:31:25 WARN DAGScheduler: Broadcasting large task binary with size 1705.1 KiB\n26/03/08 11:31:25 WARN DAGScheduler: Broadcasting large task binary with size 1298.5 KiB\n26/03/08 11:31:26 WARN DAGScheduler: Broadcasting large task binary with size 1097.2 KiB\n26/03/08 11:31:27 WARN DAGScheduler: Broadcasting large task binary with size 1677.6 KiB\n26/03/08 11:31:27 WARN DAGScheduler: Broadcasting large task binary with size 2.5 MiB\n26/03/08 11:31:28 WARN DAGScheduler: Broadcasting large task binary with size 3.6 MiB\n26/03/08 11:31:28 WARN DAGScheduler: Broadcasting large task binary with size 2.6 MiB\n26/03/08 11:31:30 WARN DAGScheduler: Broadcasting large task binary with size 1070.1 KiB\n26/03/08 11:31:31 WARN DAGScheduler: Broadcasting large task binary with size 1717.5 KiB\n26/03/08 11:31:31 WARN DAGScheduler: Broadcasting large task binary with size 2.6 MiB\n26/03/08 11:31:32 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB\n\r[Stage 832:>                                                        (0 + 1) / 1]\r\r                                                                                \r26/03/08 11:31:33 WARN DAGScheduler: Broadcasting large task binary with size 2.9 MiB\n26/03/08 11:31:33 WARN DAGScheduler: Broadcasting large task binary with size 2.9 MiB\n26/03/08 11:31:34 WARN DAGScheduler: Broadcasting large task binary with size 2.9 MiB\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "--- RANDOM FOREST RESULTS ---\nAUC-ROC: 0.7822\nAccuracy: 0.7877\nF1 Score: 0.7905\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "273d1f4694d2c24638756ee8459cd9ec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">MODEL COMPARISON SUMMARY</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "1af383b1d7aba143ab9a0e59b6f8c8a7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "=========================================================\nMetric          | Logistic Regression  | Random Forest  \n=========================================================\nAUC-ROC         | 0.7444               | 0.7822         \nAccuracy        | 0.7517               | 0.7877         \nF1-Score        | 0.7614               | 0.7905         \n=========================================================\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "1730e1dc3f8d438c1aec1db008bb2bd4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Top 5 Features</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "80e65df362e03b2f2ba828c2945a86fa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n--- Top 5 Features (Adjusted for OneHotEncoder Vector Expansion) ---\nFeature Index 10 | PAY_0                : 0.2832\nFeature Index 11 | PAY_2                : 0.0825\nFeature Index 12 | PAY_3                : 0.0524\nFeature Index 13 | PAY_4                : 0.0513\nFeature Index 6  | Credit_Limit         : 0.0457\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "9146b642b51c77a5088f15244e6e88d1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Export Data for Tableau</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "ed31bd4acfe63c683b282f84e3c511d0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "26/03/08 11:31:34 WARN DAGScheduler: Broadcasting large task binary with size 3.0 MiB\n\r[Stage 847:>                                                        (0 + 1) / 1]\r\r                                                                                \r",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Data exported successfully with ML Predictions included!\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    }
+  ]
+}
